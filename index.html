@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JR Dental Clinic — Tiruvannamalai</title>
+<meta name="description" content="JR Dental Clinic, Tiruvannamalai — root canal, dental implants, zirconia crowns and general dental care. Rated 5.0 by patients on Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================= TOKENS ============================= */
+  :root{
+    --bg:#F7F5F0;
+    --paper:#FFFFFF;
+    --navy:#142D4C;
+    --navy-deep:#0C1E33;
+    --sage:#8FAE93;
+    --sage-deep:#6C9271;
+    --sage-tint:#E7EFE7;
+    --charcoal:#33373B;
+    --charcoal-soft:#63696F;
+    --line:#E3DFD5;
+    --radius-lg:24px;
+    --radius-md:16px;
+    --radius-sm:10px;
+    --shadow-soft:0 20px 40px -24px rgba(12,30,51,.28);
+    --shadow-lift:0 26px 50px -20px rgba(12,30,51,.35);
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--charcoal);
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    line-height:1.12;
+    margin:0 0 .5em;
+    color:var(--navy-deep);
+    letter-spacing:-.01em;
+  }
+  p{margin:0 0 1em;color:var(--charcoal-soft);}
+  .container{max-width:1120px;margin:0 auto;padding:0 20px;}
+  section{padding:76px 0;position:relative;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sage-deep);margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--sage-deep);display:inline-block;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 28px;border-radius:999px;font-weight:700;font-size:15px;
+    border:1.5px solid transparent;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--navy);color:#fff;box-shadow:var(--shadow-soft);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);}
+  .btn-ghost{background:transparent;border-color:rgba(20,45,76,.22);color:var(--navy);}
+  .btn-ghost:hover{border-color:var(--navy);transform:translateY(-3px);}
+  .btn-whatsapp{background:var(--sage-deep);color:#fff;box-shadow:0 18px 34px -18px rgba(108,146,113,.6);}
+  .btn-whatsapp:hover{transform:translateY(-3px);}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ============================= NAV ============================= */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(247,245,240,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1120px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:19px;color:var(--navy-deep);}
+  .brand-mark{
+    width:38px;height:38px;border-radius:50%;
+    background:radial-gradient(circle at 32% 30%, var(--sage) 0%, var(--sage-deep) 60%, var(--navy) 130%);
+    flex-shrink:0;position:relative;
+  }
+  .brand-mark::after{
+    content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);
+  }
+  nav.links{display:none;gap:34px;align-items:center;font-weight:600;font-size:14.5px;}
+  nav.links a{color:var(--charcoal);transition:color .25s;position:relative;}
+  nav.links a:hover{color:var(--navy);}
+  .nav-cta{display:flex;align-items:center;gap:12px;}
+  .nav-call{display:none;}
+  .hamburger{
+    width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(20,45,76,.2);
+    display:flex;align-items:center;justify-content:center;background:none;cursor:pointer;
+  }
+  .hamburger span{display:block;width:16px;height:1.5px;background:var(--navy);position:relative;}
+  .hamburger span::before,.hamburger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--navy);}
+  .hamburger span::before{top:-5px;}
+  .hamburger span::after{top:5px;}
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--navy-deep);z-index:200;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;
+    opacity:0;visibility:hidden;transition:opacity .4s var(--ease);
+  }
+  .mobile-menu.open{opacity:1;visibility:visible;}
+  .mobile-menu a{color:#fff;font-family:'Fraunces',serif;font-size:26px;font-weight:500;}
+  .mobile-close{position:absolute;top:22px;right:22px;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:20px;cursor:pointer;}
+
+  /* ============================= HERO ============================= */
+  .hero{padding:56px 0 70px;overflow:hidden;}
+  .hero-grid{display:grid;gap:44px;align-items:center;}
+  .hero-copy h1{font-size:clamp(34px,7vw,54px);}
+  .hero-copy .lede{font-size:17.5px;max-width:46ch;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;}
+  .trust-strip{
+    display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:34px;
+    padding-top:26px;border-top:1px solid var(--line);
+  }
+  .trust-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--charcoal-soft);font-weight:600;}
+  .stars{color:#D9A44A;letter-spacing:2px;font-size:15px;}
+  .stat-num{font-family:'Fraunces',serif;font-size:22px;color:var(--navy-deep);font-weight:600;}
+
+  .hero-visual{position:relative;}
+  .ring-frame{
+    position:relative;border-radius:var(--radius-lg);overflow:hidden;
+    aspect-ratio:4/5;background:linear-gradient(155deg,var(--sage-tint),var(--paper) 70%);
+    box-shadow:var(--shadow-lift);
+  }
+  .ring-frame .placeholder-note{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;text-align:center;padding:30px;color:var(--sage-deep);
+  }
+  .ring-frame svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55;}
+  .badge-float{
+    position:absolute;bottom:-22px;left:-18px;background:var(--paper);border-radius:var(--radius-md);
+    padding:16px 20px;box-shadow:var(--shadow-soft);display:flex;align-items:center;gap:12px;
+  }
+  .badge-float .dot{width:10px;height:10px;border-radius:50%;background:var(--sage-deep);animation:pulse 2.4s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(108,146,113,.45);}50%{box-shadow:0 0 0 8px rgba(108,146,113,0);}}
+
+  /* ============================= WHY CHOOSE ============================= */
+  .why{background:var(--paper);}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(26px,4.5vw,36px);}
+  .cards-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+  .trust-card{
+    background:var(--bg);border-radius:var(--radius-md);padding:30px 26px;
+    border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+  }
+  .trust-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft);}
+  .trust-card .icon{
+    width:46px;height:46px;border-radius:50%;background:var(--sage-tint);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--sage-deep);
+  }
+  .trust-card h3{font-size:18px;margin-bottom:8px;}
+  .trust-card p{font-size:14.5px;margin:0;}
+
+  /* ============================= SERVICES ============================= */
+  .services{}
+  .service-grid{display:grid;grid-template-columns:1fr;gap:18px;}
+  .service-card{
+    background:var(--paper);border-radius:var(--radius-md);padding:28px;border:1px solid var(--line);
+    transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+  }
+  .service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-soft);}
+  .service-card .tag{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);}
+  .service-card h3{font-size:19px;margin:10px 0 8px;}
+  .service-card p{font-size:14.5px;}
+  .service-card.placeholder{border:1.5px dashed rgba(20,45,76,.3);background:transparent;display:flex;flex-direction:column;justify-content:center;text-align:center;}
+  .service-card.placeholder h3{color:var(--charcoal-soft);}
+
+  /* ============================= DENTISTS ============================= */
+  .dentists{background:var(--navy-deep);color:#fff;}
+  .dentists h2{color:#fff;}
+  .dentists .section-head p{color:rgba(255,255,255,.65);}
+  .dentist-grid{display:grid;grid-template-columns:1fr;gap:22px;}
+  .dentist-card{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radius-md);padding:28px;display:flex;gap:18px;align-items:center;
+  }
+  .dentist-photo{
+    width:74px;height:74px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(155deg,var(--sage),var(--sage-deep));
+    display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:22px;color:#fff;font-weight:600;
+  }
+  .dentist-card h3{color:#fff;font-size:19px;margin-bottom:4px;}
+  .dentist-card .role{font-size:13px;color:var(--sage);font-weight:700;letter-spacing:.03em;margin-bottom:6px;display:block;}
+  .dentist-card .cred{font-size:13.5px;color:rgba(255,255,255,.55);font-style:italic;}
+
+  /* ============================= REVIEWS ============================= */
+  .reviews{background:var(--paper);}
+  .review-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+  .review-card{background:var(--bg);border-radius:var(--radius-md);padding:28px;border:1px solid var(--line);}
+  .review-card .stars{display:block;margin-bottom:14px;}
+  .review-card p{font-size:15px;color:var(--charcoal);font-style:italic;}
+  .review-name{display:flex;align-items:center;gap:10px;margin-top:16px;}
+  .review-avatar{width:34px;height:34px;border-radius:50%;background:var(--sage-tint);color:var(--sage-deep);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;font-family:'Fraunces',serif;}
+  .review-name span{font-size:13.5px;font-weight:700;color:var(--navy-deep);}
+
+  /* ============================= VISIT ============================= */
+  .visit{background:var(--navy);color:#fff;}
+  .visit h2{color:#fff;}
+  .visit .eyebrow{color:var(--sage);}
+  .visit .eyebrow::before{background:var(--sage);}
+  .visit-grid{display:grid;grid-template-columns:1fr;gap:34px;align-items:start;}
+  .visit-info p{color:rgba(255,255,255,.72);}
+  .info-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14);}
+  .info-row .ic{
+    width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;color:var(--sage);
+  }
+  .info-row strong{display:block;color:#fff;font-size:14.5px;margin-bottom:3px;}
+  .info-row span, .info-row a{font-size:14px;color:rgba(255,255,255,.7);}
+  .visit-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+  .map-wrap{border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-lift);border:4px solid rgba(255,255,255,.08);}
+  .map-wrap iframe{width:100%;height:340px;border:0;display:block;filter:grayscale(.15) contrast(1.05);}
+
+  /* ============================= FINAL CTA ============================= */
+  .final-cta{
+    background:linear-gradient(155deg,var(--sage-tint),var(--bg));
+    text-align:center;padding:88px 0;
+  }
+  .final-cta h2{font-size:clamp(28px,5vw,42px);max-width:16ch;margin-left:auto;margin-right:auto;}
+  .final-cta .btn-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px;}
+
+  /* ============================= FOOTER ============================= */
+  footer{background:var(--navy-deep);color:rgba(255,255,255,.6);padding:56px 0 26px;}
+  .footer-grid{display:grid;grid-template-columns:1fr;gap:34px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1);}
+  .footer-brand{color:#fff;font-family:'Fraunces',serif;font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+  .footer-col h4{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;}
+  .footer-col a, .footer-col span{display:block;font-size:14px;margin-bottom:10px;color:rgba(255,255,255,.6);}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;font-size:12.5px;}
+  .social-row{display:flex;gap:10px;}
+  .social-row a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;}
+
+  /* ============================= RESPONSIVE ============================= */
+  @media(min-width:760px){
+    nav.links{display:flex;}
+    .nav-call{display:inline-flex;}
+    .hamburger{display:none;}
+    .hero-grid{grid-template-columns:1.05fr .95fr;}
+    .cards-grid{grid-template-columns:repeat(2,1fr);}
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .dentist-grid{grid-template-columns:repeat(2,1fr);}
+    .review-grid{grid-template-columns:repeat(3,1fr);}
+    .visit-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1.3fr 1fr 1fr 1fr;}
+  }
+  @media(min-width:1020px){
+    .cards-grid{grid-template-columns:repeat(4,1fr);}
+    section{padding:100px 0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .badge-float .dot{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!--
+  ============================================================
+  EDITABLE PLACEHOLDERS IN THIS FILE — search for [ ] brackets:
+  - WhatsApp number currently reuses the clinic phone number.
+    Confirm this number is WhatsApp-enabled, or replace it.
+  - Email address, Instagram, Facebook: not supplied, left blank.
+  - Opening time: only closing time (9 PM) was available.
+  - Dentist names (Dr. Arun, Dr. Roja) are taken from patient
+    reviews, not confirmed by the clinic directly — please verify
+    spelling, qualifications, and get photo consent before publishing.
+  - Patient reviews are paraphrased from public Google reviews.
+    Confirm you're comfortable republishing them, and double-check
+    reviewer name spellings.
+  - Service list only includes treatments patients specifically
+    mentioned (root canal, crowns, implants, cleaning). Add the
+    clinic's full treatment menu where marked.
+  ============================================================
+-->
+
+<header>
+  <div class="nav">
+    <a href="#home" class="brand"><span class="brand-mark"></span>JR Dental Clinic</a>
+    <nav class="links">
+      <a href="#why">Why Us</a>
+      <a href="#services">Services</a>
+      <a href="#dentists">Dentists</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:+917418031027" class="btn btn-ghost nav-call">Call Now</a>
+      <button class="hamburger" id="menuBtn" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose" aria-label="Close menu">&times;</button>
+  <a href="#why">Why Us</a>
+  <a href="#services">Services</a>
+  <a href="#dentists">Dentists</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#visit">Visit Us</a>
+  <a href="tel:+917418031027" style="color:var(--sage);font-size:18px;">Call +91 74180 31027</a>
+</div>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="eyebrow">Tiruvannamalai · Dental Care</div>
+      <h1>Gentle, modern dental care for your whole family</h1>
+      <p class="lede">JR Dental Clinic offers root canal treatment, dental implants, zirconia crowns and general dental care in a clean, comfortable clinic on Tindivanam Road — rated 5.0 by patients on Google.</p>
+      <div class="hero-actions">
+        <a href="tel:+917418031027" class="btn btn-primary">Book Appointment</a>
+        <a href="https://wa.me/917418031027" class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-item"><span class="stars">★★★★★</span></div>
+        <div class="trust-item"><span class="stat-num" data-count="5.0">0.0</span>&nbsp;rating</div>
+        <div class="trust-item"><span class="stat-num" data-count="17">0</span>&nbsp;Google reviews</div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="ring-frame">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="200" cy="220" r="150" fill="none" stroke="#6C9271" stroke-width="1"/>
+          <circle cx="200" cy="220" r="110" fill="none" stroke="#8FAE93" stroke-width="1"/>
+          <circle cx="200" cy="220" r="70" fill="none" stroke="#142D4C" stroke-width="1"/>
+        </svg>
+        <div class="placeholder-note">
+          <strong style="font-family:'Fraunces',serif;font-size:16px;color:var(--navy-deep);">[ Clinic / Team Photo ]</strong>
+          <span style="font-size:13px;">Replace with a real photo of the clinic interior or team</span>
+        </div>
+      </div>
+      <div class="badge-float">
+        <span class="dot"></span>
+        <div>
+          <strong style="display:block;font-size:14px;color:var(--navy-deep);">Open Today</strong>
+          <span style="font-size:12.5px;color:var(--charcoal-soft);">Closes 9:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= WHY CHOOSE US ============================= -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why Patients Choose Us</div>
+      <h2>Care that patients actually talk about</h2>
+      <p>Drawn directly from what patients have said in their reviews.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="trust-card reveal">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l6 6L20 6"/></svg>
+        </div>
+        <h3>Hygienic, Modern Clinic</h3>
+        <p>Patients regularly describe the clinic as clean, well-maintained and welcoming.</p>
+      </div>
+      <div class="trust-card reveal">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Comfortable, Painless Treatments</h3>
+        <p>From root canals to crowns, a recurring theme in reviews is a smooth, painless experience.</p>
+      </div>
+      <div class="trust-card reveal">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <h3>Experienced, Caring Team</h3>
+        <p>Patients highlight clear explanations and attentive care throughout treatment.</p>
+      </div>
+      <div class="trust-card reveal">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.5 1.5 4.5 3 1-1.5 2.5-3 4.5-3 3.5 0 6 3.5 4 7.5C19 16.65 12 21 12 21z"/></svg>
+        </div>
+        <h3>Trusted by Patients</h3>
+        <p>Currently rated 5.0 out of 5 across 17 reviews on Google.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SERVICES ============================= -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Treatments</div>
+      <h2>What we treat</h2>
+      <p>The treatments below are the ones patients have specifically mentioned. Add the clinic's full treatment menu to complete this section.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <span class="tag">Endodontics</span>
+        <h3>Root Canal Treatment</h3>
+        <p>Multiple patients describe their root canal treatment here as smooth, well-explained and painless.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="tag">Prosthodontics</span>
+        <h3>Dental Crowns (Zirconia)</h3>
+        <p>Metal-free zirconia crown placements, noted by patients for comfort and a natural finish.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="tag">Implants</span>
+        <h3>Dental Implants</h3>
+        <p>Implant treatment carried out with attentive, step-by-step care, per patient feedback.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="tag">Preventive</span>
+        <h3>Dental Check-up &amp; Cleaning</h3>
+        <p>Routine scaling, polishing and check-ups to keep everyday dental health on track.</p>
+      </div>
+      <div class="service-card placeholder reveal">
+        <h3>[ Add More Treatments ]</h3>
+        <p style="font-size:13px;">e.g. Orthodontics, Cosmetic Dentistry, Pediatric Dentistry, Oral Surgery, Emergency Care</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= DENTISTS ============================= -->
+<section class="dentists" id="dentists">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Meet the Team</div>
+      <h2>The dentists behind your treatment</h2>
+      <p>Names below are as mentioned by patients in reviews — please confirm exact spelling, qualifications and photo consent before publishing.</p>
+    </div>
+    <div class="dentist-grid">
+      <div class="dentist-card reveal">
+        <div class="dentist-photo">A</div>
+        <div>
+          <h3>Dr. Arun</h3>
+          <span class="role">[ Qualification — e.g. BDS, MDS ]</span>
+          <span class="cred">Mentioned by patients for dental implant care</span>
+        </div>
+      </div>
+      <div class="dentist-card reveal">
+        <div class="dentist-photo">R</div>
+        <div>
+          <h3>Dr. Roja</h3>
+          <span class="role">[ Qualification — e.g. BDS, MDS ]</span>
+          <span class="cred">Mentioned by patients for dental implant care</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= REVIEWS ============================= -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Patient Reviews</div>
+      <h2>What patients are saying</h2>
+      <p>Paraphrased from public Google reviews — verify reviewer names and republishing consent before launch.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"Had a root canal and crown done here — the process was smooth and painless, and every step was explained clearly."</p>
+        <div class="review-name">
+          <div class="review-avatar">A</div>
+          <span>Ammuaswini S.</span>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"Root canal treatment followed by a metal-free zirconia crown — handled with real care and professionalism, completely painless."</p>
+        <div class="review-name">
+          <div class="review-avatar">M</div>
+          <span>Mano S.</span>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"Dr. Arun and Dr. Roja took great care of me throughout my dental implant treatment — smooth process, very happy with the result."</p>
+        <div class="review-name">
+          <div class="review-avatar">J</div>
+          <span>Jeevitha J.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= VISIT US ============================= -->
+<section class="visit" id="visit">
+  <div class="container visit-grid">
+    <div class="visit-info reveal">
+      <div class="eyebrow">Visit Us</div>
+      <h2>Find us in Tiruvannamalai</h2>
+      <div class="info-row">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <strong>Address</strong>
+          <span>Tindivanam Road, SM Complex, near Hutsun, Kilnachipattu, Tiruvannamalai, Tamil Nadu 606611</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.68 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.32 1.85.55 2.81.68A2 2 0 0122 16.92z"/></svg></div>
+        <div>
+          <strong>Phone</strong>
+          <a href="tel:+917418031027">+91 74180 31027</a>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div>
+          <strong>Hours</strong>
+          <span>[ Opening time ] – 9:00 PM &nbsp;·&nbsp; add full weekly schedule</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div>
+          <strong>Email</strong>
+          <span>[ Add clinic email address ]</span>
+        </div>
+      </div>
+      <div class="visit-actions">
+        <a href="tel:+917418031027" class="btn btn-primary">Call Now</a>
+        <a href="https://wa.me/917418031027" class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=JR+Dental+Clinic+Tindivanam+Road+SM+Complex+Kilnachipattu+Tiruvannamalai+Tamil+Nadu+606611" class="btn btn-ghost" target="_blank" rel="noopener" style="color:#fff;border-color:rgba(255,255,255,.3);">Get Directions</a>
+      </div>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps?q=JR+Dental+Clinic+Tindivanam+Road+SM+Complex+Kilnachipattu+Tiruvannamalai+Tamil+Nadu+606611&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="JR Dental Clinic location"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FINAL CTA ============================= -->
+<section class="final-cta">
+  <div class="container reveal">
+    <div class="eyebrow" style="justify-content:center;">Ready When You Are</div>
+    <h2>Your healthiest smile starts with one appointment</h2>
+    <div class="btn-row">
+      <a href="tel:+917418031027" class="btn btn-primary">Book Appointment</a>
+      <a href="https://wa.me/917418031027" class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark"></span>JR Dental Clinic</div>
+        <p style="font-size:13.5px;color:rgba(255,255,255,.5);max-width:32ch;">Root canal, implants, crowns and general dental care in Tiruvannamalai.</p>
+        <div class="social-row" style="margin-top:16px;">
+          <a href="#" aria-label="Instagram" title="[ Add Instagram URL ]"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook" title="[ Add Facebook URL ]"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#why">Why Us</a>
+        <a href="#services">Services</a>
+        <a href="#dentists">Dentists</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+917418031027">+91 74180 31027</a>
+        <span>[ Add email ]</span>
+        <span>Tiruvannamalai, TN</span>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <span>[ Opening time ] – 9:00 PM</span>
+        <span>[ Confirm weekly schedule ]</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> JR Dental Clinic. All rights reserved.</span>
+      <span>Tindivanam Road, Kilnachipattu, Tiruvannamalai 606611</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const menuClose = document.getElementById('menuClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+  menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Counter animation for real, confirmed numbers (rating + review count)
+  const counters = document.querySelectorAll('[data-count]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const raw = el.getAttribute('data-count');
+      const target = parseFloat(raw);
+      const isDecimal = raw.includes('.');
+      let start = 0;
+      const duration = 1000;
+      const t0 = performance.now();
+      function tick(now){
+        const p = Math.min((now - t0) / duration, 1);
+        const val = start + (target - start) * p;
+        el.textContent = isDecimal ? val.toFixed(1) : Math.round(val);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  counters.forEach(el => counterIO.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
